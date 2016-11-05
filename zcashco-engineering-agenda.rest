@@ -1,0 +1,14 @@
+===================================
+ Weekly Engineering Meeting Agenda
+===================================
+
+* Organizational Logistics
+* Roadmap Update
+* `engineering meeting agenda label`_
+* Current/Next `Milestones`_ Planning
+* Anything atypical agenda topics?
+
+.. _`Milestones`: https://github.com/zcash/zcash/milestones
+
+.. _`engineering meeting agenda label`: https://github.com/zcash/zcash/labels/engineering%20meeting%20agenda
+

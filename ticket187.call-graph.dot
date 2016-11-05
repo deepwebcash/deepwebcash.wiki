@@ -1,0 +1,93 @@
+digraph Ticket187 {
+    subgraph "cluster_chain.cpp" {
+        label="chain.cpp";
+
+        "CChain::SetTip" [shape=box];
+    }
+
+    subgraph "cluster_main.cpp" {
+        label="main.cpp";
+
+        "UpdateTip" [shape=box];
+        "UpdateTip" -> "CChain::SetTip";
+
+        "ConnectTip" [shape=box];
+        "ConnectTip" -> "UpdateTip";
+
+        "DisconnectTip" [shape=box];
+        "DisconnectTip" -> "UpdateTip";
+
+        "ActivateBestChainStep" [shape=box];
+        "ActivateBestChainStep" -> "ConnectTip";
+        "ActivateBestChainStep" -> "DisconnectTip";
+
+        "ActivateBestChain" [shape=box];
+        "ActivateBestChain" -> "ActivateBestChainStep";
+
+        "ProcessNewBlock" [shape=box];
+        "ProcessNewBlock" -> "ActivateBestChain";
+
+        "LoadBlockIndexDB" [shape=box];
+        "LoadBlockIndexDB" -> "CChain::SetTip";
+        "LoadBlockIndex" -> "LoadBlockIndexDB";
+
+        "ProcessMessage" [shape=box];
+        "ProcessMessage" -> "ProcessNewBlock";
+
+        "ProcessMessages" [shape=oval];
+        "ProcessMessages" -> "ProcessMessage";
+
+        "UnloadBlockIndex" [shape=oval];
+        "UnloadBlockIndex" -> "CChain::SetTip";
+
+        "InvalidateBlock" [shape=box];
+        "InvalidateBlock" -> "DisconnectTip";
+
+        "InitBlockIndex" [shape=box];
+        "InitBlockIndex" -> "ActivateBestChain";
+
+        "LoadExternalBlockFile" [shape=oval];
+        "LoadExternalBlockFile" -> "ProcessNewBlock";
+        "LoadExternalBlockFile" -> "ProcessNewBlock";
+
+    }
+
+    subgraph "cluster_rpcblockchain.cpp" {
+        label="rpcblockchain.cpp";
+
+        "invalidateblock" [shape=box];
+        "invalidateblock" -> "InvalidateBlock";
+    }
+
+    subgraph "cluster_rpcserver.cpp" {
+        label="rpcserver.cpp";
+
+        "CRPCTable::operator[]" [shape=box];
+        "CRPCTable::operator[]" -> "invalidateblock" [label="runtime dispatch"];
+    }
+
+    subgraph "cluster_init.cpp" {
+        label="init.cpp";
+
+        "AppInit2" [shape=oval];
+        "AppInit2" -> "InitBlockIndex";
+
+        "ThreadImport" [shape=oval];
+        "ThreadImport" -> "InitBlockIndex";
+    }
+
+    subgraph "cluster_test_bitcoin.cpp" {
+        label="test_bitcoin.cpp";
+
+        "TestingSetup::TestingSetup" [shape=oval];
+        "TestingSetup::TestingSetup" -> "InitBlockIndex";
+    }
+
+    subgraph "cluster_skiplist_tests.cpp" {
+        label="skiplist_tests.cpp";
+
+        "BOOST_AUTO_TEST_CASE(getlocator_test)" [shape=oval];
+        "BOOST_AUTO_TEST_CASE(getlocator_test)" -> "CChain::SetTip";
+    }
+
+}

@@ -1,0 +1,35 @@
+================
+ Issue Tracking
+================
+
+Here are some conventions we use with the issue tracker:
+
+Feature Selection
+=================
+
+Note that our design goals weigh feature changes (which aren't in
+upstream Bitcoin) as very costly.
+
+* `in 1.0`_ - These are changes we are committed to.
+* `maybe in 1.0`_ - These are changes which require more analysis
+  before we decide to commit to them or not. *By default* we *will not*
+  incorporate these features.
+* `not in 1.0`_ - These are changes which we do not plan to include
+  in 1.0. There are some features which we *really would like*
+  in this category, which hopefully can be deployed in post-1.0.
+
+Triage Queues
+=============
+
+Quick links:
+
+`needs prioritization`_ - ``label:"needs prioritization"``
+  Tickets that are not yet prioritized.
+
+.. links:
+
+.. _`needs prioritization`: https://github.com/Electric-Coin-Company/zcash/labels/needs%20prioritization
+
+.. _`in 1.0`: https://github.com/Electric-Coin-Company/zcash/labels/in%201.0
+.. _`maybe in 1.0`: https://github.com/Electric-Coin-Company/zcash/labels/maybe%20in%201.0
+.. _`not in 1.0`: https://github.com/Electric-Coin-Company/zcash/labels/not%20in%201.0
