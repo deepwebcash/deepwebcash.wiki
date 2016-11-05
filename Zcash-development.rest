@@ -10,11 +10,11 @@ Code Management
 We achieve our design goals primarily through this codebase as a
 reference implementation. This repository is a fork of `Bitcoin Core`_
 and our implementation is a set of git commits on top of upstream
-Bitcoin releases. This implements the `Zcash protocol`_ and a few
+Bitcoin releases. This implements the `DeepWebCash protocol`_ and a few
 other distinct features.
 
 .. _`Bitcoin Core`: https://github.com/bitcoin/bitcoin
-.. _`Zcash protocol`: https://github.com/zcash/zips/blob/master/protocol/protocol.pdf
+.. _`DeepWebCash protocol`: https://github.com/dwcash/zips/blob/master/protocol/protocol.pdf
 
 Zkbot
 -----
@@ -27,7 +27,7 @@ If you're on our team, you can do ``@zkbot <command>`` to tell zkbot to do thing
 * ``try`` this will test the merge and nothing else.
 * ``rollup`` this is like ``r+`` but for insignificant changes. Use this when we want to test a bunch of merges at once to save buildbot time.
 
-More instructions are found here: http://ci.z.cash:12477/
+More instructions are found here: http://ci.dw.cash:12477/
 
 Workflow
 --------
@@ -40,7 +40,7 @@ Workflow
 Releases
 ========
 
-Starting from Zcash v1.0.0-beta1, Zcash version numbers and release tags take one of the following forms:
+Starting from DeepWebCash v1.0.0-beta1, DeepWebCash version numbers and release tags take one of the following forms:
 
 ::
 
@@ -49,7 +49,7 @@ Starting from Zcash v1.0.0-beta1, Zcash version numbers and release tags take on
     v<X>.<Y>.<Z>
     v<X>.<Y>.<Z>-<N>
 
-Alpha releases used a different convention: ``v0.11.2.z<N>`` (because Zcash was forked from Bitcoin v0.11.2).
+Alpha releases used a different convention: ``v0.11.2.z<N>`` (because DeepWebCash was forked from Bitcoin v0.11.2).
 
 
 Commit messages
@@ -63,7 +63,7 @@ Continuous Integration
 
 Watch the `Buildbot`_. Because the Buildbot is watching you.
 
-.. _`Buildbot`: https://ci.z.cash/
+.. _`Buildbot`: https://ci.dw.cash/
 
 Misc Notes
 ==========

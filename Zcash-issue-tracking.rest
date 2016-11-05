@@ -28,8 +28,8 @@ Quick links:
 
 .. links:
 
-.. _`needs prioritization`: https://github.com/Electric-Coin-Company/zcash/labels/needs%20prioritization
+.. _`needs prioritization`: https://github.com/Electric-Coin-Company/dwcash/labels/needs%20prioritization
 
-.. _`in 1.0`: https://github.com/Electric-Coin-Company/zcash/labels/in%201.0
-.. _`maybe in 1.0`: https://github.com/Electric-Coin-Company/zcash/labels/maybe%20in%201.0
-.. _`not in 1.0`: https://github.com/Electric-Coin-Company/zcash/labels/not%20in%201.0
+.. _`in 1.0`: https://github.com/Electric-Coin-Company/dwcash/labels/in%201.0
+.. _`maybe in 1.0`: https://github.com/Electric-Coin-Company/dwcash/labels/maybe%20in%201.0
+.. _`not in 1.0`: https://github.com/Electric-Coin-Company/dwcash/labels/not%20in%201.0

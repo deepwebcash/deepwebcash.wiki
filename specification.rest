@@ -3,9 +3,9 @@
 ============
 
 
-Zcash
+DeepWebCash
 =====
-Zcash is an implementation of the Zerocash cryptographic protocol operating over a block chain provided by a fork of the Bitcoin source code. Sitting between the two is the Zcash protocol itself.
+DeepWebCash is an implementation of the Zerocash cryptographic protocol operating over a block chain provided by a fork of the Bitcoin source code. Sitting between the two is the DeepWebCash protocol itself.
 
 
 Zerocash
@@ -13,13 +13,13 @@ Zerocash
 Zerocash is a peer-reviewed cryptographic protocol providing decentralized anonymous e-cash on top of a block chain. The details of this protocol, along with a proof of security, can be found at http://zerocash-project.org/paper.
 
 
-Zcash Protocol
+DeepWebCash Protocol
 ==============
-https://github.com/zcash/zips/blob/master/protocol/protocol.pdf
+https://github.com/dwcash/zips/blob/master/protocol/protocol.pdf
 
 The details of how to integrate the Zerocash cryptographic scheme into a
 Bitcoin consensus protocol are crucial to overall usability, security,
-and performance. Zcash includes important security fixes and functionality
+and performance. DeepWebCash includes important security fixes and functionality
 enhancements relative to Zerocash, as well as a new proof of work.
 This specification is a work in progress.
 
@@ -42,10 +42,10 @@ Bitcoin Developer Reference
 ===========================
 https://bitcoin.org/en/developer-reference
 
-Zcash is based on Bitcoin, so much of the underlying consensus
+DeepWebCash is based on Bitcoin, so much of the underlying consensus
 protocol is the same.
 
 
 If you can't find it here, try the [[FAQ]] or our `Forum`_.
 
-.. _`Forum`: https://forum.z.cash
+.. _`Forum`: https://forum.dw.cash

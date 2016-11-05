@@ -1,34 +1,34 @@
 **NOTE:** Since our launch, for the 1.0.0 release and later, please see our [[1.0-user-guide]].
 
-# Zcash Beta Guide (for rc4)
+# DeepWebCash Beta Guide (for rc4)
 
-Welcome! This guide is intended to get you running on the Zcash rc4 testnet, including build, test, and RPC instructions for sending/receiving testnet currency, a.k.a. "TAZ".
+Welcome! This guide is intended to get you running on the DeepWebCash rc4 testnet, including build, test, and RPC instructions for sending/receiving testnet currency, a.k.a. "TAZ".
 
 If you run into snags, please let us know. There's plenty of work needed to make this usable and your input will help us prioritize the worst sharpest edges earlier. For user help, we recommend using our forum:
 
-https://forum.z.cash/
+https://forum.dw.cash/
 
 ## A quick note on terminology
 
-**Currency:** Zcash testnet currency is called _TAZ_. It has no value. The testnet is frequently reset, so you'll lose any TAZ each time.
+**Currency:** DeepWebCash testnet currency is called _TAZ_. It has no value. The testnet is frequently reset, so you'll lose any TAZ each time.
 
-**Addresses:** Zcash has two kinds of address: a _z-addr_ is a fully private address that uses the zero-knowledge proving system to shield a transaction and balance privacy. A _t-addr_ (aka "transparent address") is similar to a Bitcoin address.
+**Addresses:** DeepWebCash has two kinds of address: a _z-addr_ is a fully private address that uses the zero-knowledge proving system to shield a transaction and balance privacy. A _t-addr_ (aka "transparent address") is similar to a Bitcoin address.
 
 ## Requirements
 
-Zcash currently only works on Linux. It is also recommended that your hardware has at least 4GB of memory (or up to 8GB for the test suite) and a few GB of free storage space.
+DeepWebCash currently only works on Linux. It is also recommended that your hardware has at least 4GB of memory (or up to 8GB for the test suite) and a few GB of free storage space.
 
-The interfaces are a commandline client, `zcash-cli` and a Remote Procedure Call (RPC) interface, which is documented here:
+The interfaces are a commandline client, `dwcash-cli` and a Remote Procedure Call (RPC) interface, which is documented here:
 
-https://github.com/zcash/zcash/blob/v1.0.0-rc4/doc/payment-api.md
+https://github.com/deepwebcash/deepwebcash/blob/v1.0.0-rc4/doc/payment-api.md
 
 
 ## Security
 
-Before installing, upgrading, or running zcash, ensure you have checked
+Before installing, upgrading, or running dwcash, ensure you have checked
 for any security issues. Please See our Security page:
 
-https://z.cash/support/security.html
+https://dw.cash/support/security.html
 
 
 ## Get Started
@@ -53,13 +53,13 @@ $ sudo dnf install \
 Fetch our repository with git and run `fetch-params.sh` like so:
 
 ```bash
-$ git clone https://github.com/zcash/zcash.git
-$ cd zcash/
+$ git clone https://github.com/deepwebcash/deepwebcash.git
+$ cd dwcash/
 $ git checkout v1.0.0-rc4
 $ ./zcutil/fetch-params.sh
 ```
 
-This will fetch our Sprout proving and verifying keys (the final ones created in the [Parameter Generation Ceremony](https://github.com/zcash/mpc)), and place them into `~/.zcash-params/`. These keys are just under 911MB in size, so it may take some time to download them.
+This will fetch our Sprout proving and verifying keys (the final ones created in the [Parameter Generation Ceremony](https://github.com/dwcash/mpc)), and place them into `~/.dwcash-params/`. These keys are just under 911MB in size, so it may take some time to download them.
 
 The message printed by ``git checkout`` about a "detached head" is normal and does not indicate a problem.
 
@@ -68,7 +68,7 @@ The message printed by ``git checkout`` about a "detached head" is normal and do
 If you're upgrading from a previous release, try these commands instead:
 
 ```bash
-$ cd zcash/
+$ cd dwcash/
 $ make clean
 $ git fetch origin
 $ git checkout v1.0.0-rc4
@@ -77,7 +77,7 @@ $ ./zcutil/fetch-params.sh
 
 The rc4 release resets the testnet block chain, so you will also need to recursively delete your testnet3 directory, like this:
 ```bash
-$ rm -rf ~/.zcash/testnet3
+$ rm -rf ~/.dwcash/testnet3
 ```
 
 ## Compiling
@@ -88,14 +88,14 @@ Ensure you have successfully installed all system package dependencies as descri
 $ ./zcutil/build.sh -j$(nproc)
 ```
 
-This should compile our dependencies and build ``zcashd``. (Note: if you don't have ``nproc``, then substitute the number of your processors.)
+This should compile our dependencies and build ``dwcashd``. (Note: if you don't have ``nproc``, then substitute the number of your processors.)
 
 ## Testing
 
-The tests take a while to run and may require up to 8GB of RAM. If you would rather get started right away, you can skip to the next section. If you want to run the tests to make sure Zcash is working, run:
+The tests take a while to run and may require up to 8GB of RAM. If you would rather get started right away, you can skip to the next section. If you want to run the tests to make sure DeepWebCash is working, run:
 
 ```bash
-$ ./qa/zcash/full-test-suite.sh
+$ ./qa/dwcash/full-test-suite.sh
 ```
 
 You can also run the RPC tests, which take much longer:
@@ -108,32 +108,32 @@ The tests need a lot of memory to run successfully. An out-of-memory error will 
 
 ## Running
 
-Create the ``~/.zcash`` directory using ``mkdir -p ~/.zcash``. Then place a configuration file at `~/.zcash/zcash.conf` with the following contents (you don't need to modify anything):
+Create the ``~/.dwcash`` directory using ``mkdir -p ~/.dwcash``. Then place a configuration file at `~/.dwcash/dwcash.conf` with the following contents (you don't need to modify anything):
 
 ```ini
 testnet=1
-addnode=testnet.z.cash
+addnode=testnet.dw.cash
 rpcuser=username
 rpcpassword=password
 ```
 
-Now, run zcashd!
+Now, run dwcashd!
 
 ```bash
-$ ./src/zcashd
+$ ./src/dwcashd
 ```
 
-To run it in the background (without the node metrics screen that is normally displayed) use ``./src/zcashd --daemon``.
+To run it in the background (without the node metrics screen that is normally displayed) use ``./src/dwcashd --daemon``.
 
 You should be able to use the RPC after it finishes loading. Here's a quick way to test:
 
 ```bash
-$ ./src/zcash-cli getinfo
+$ ./src/dwcash-cli getinfo
 ```
 
 **NOTE**: If you are familiar with bitcoind's RPC interface, you can use many of those calls to send TAZ testcoins between `t-addr` addresses. We do not support the 'Accounts' feature (which has also been deprecated in ``bitcoind``) — only the empty string ``""`` can be used as an account name.
 
-**NOTE**: The main test network node at betatestnet.z.cash is also accessible via Tor hidden service at zctestseie6wxgio.onion.
+**NOTE**: The main test network node at betatestnet.dw.cash is also accessible via Tor hidden service at zctestseie6wxgio.onion.
 
 ## Getting Testcoins
 
@@ -142,7 +142,7 @@ You need some TAZ! You can mine it, but you'd probably be better off just asking
 Generate a new t-addr like so:
 
 ```bash
-$ ./src/zcash-cli getnewaddress
+$ ./src/dwcash-cli getnewaddress
 tmHvgB85KTpQ9xBkG85PuM7WoNFYgAA9s42
 ```
 
@@ -162,13 +162,13 @@ Your TAZ are currently stored in a t-addr, so let's make them private by sending
 First, generate a z-addr:
 
 ```bash
-$ ./src/zcash-cli z_getnewaddress
+$ ./src/dwcash-cli z_getnewaddress
 ztbqWB8VDjVER7uLKb4oHp2v54v2a1jKd9o4FY7mdgQ3gDfG8MiZLvdQga8JK3t58yjXGjQHzMzkGUxSguSs6ZzqpgTNiZG
 ```
 
 This is a z-addr that you can give to others in order to receive TAZ privately. The printable form of a z-addr always begins with "z" ("zt" for the testnet).
 
-Your `zcashd` wallet stores this address its corresponding secret `z-key`, that is used to spend value sent to the z-addr. It's also used to detect new incoming amounts on the blockchain. A z-addr is pretty large, so it's easy to make mistakes with them. Let's put it in an environment variable to avoid mistakes:
+Your `dwcashd` wallet stores this address its corresponding secret `z-key`, that is used to spend value sent to the z-addr. It's also used to detect new incoming amounts on the blockchain. A z-addr is pretty large, so it's easy to make mistakes with them. Let's put it in an environment variable to avoid mistakes:
 
 ```bash
 $ ZADDR='ztbqWB8VDjVER7uLKb4oHp2v54v2a1jKd9o4FY7mdgQ3gDfG8MiZLvdQga8JK3t58yjXGjQHzMzkGUxSguSs6ZzqpgTNiZG'
@@ -177,7 +177,7 @@ $ ZADDR='ztbqWB8VDjVER7uLKb4oHp2v54v2a1jKd9o4FY7mdgQ3gDfG8MiZLvdQga8JK3t58yjXGjQ
 To get a list of all addresses in your wallet for which you have a spending key, run this command:
 
 ```bash
-$ ./src/zcash-cli z_listaddresses
+$ ./src/dwcash-cli z_listaddresses
 ```
 
 You should see something like:
@@ -190,7 +190,7 @@ You should see something like:
 
 **NOTE:** *There is currently a known issue with the wallet in which value from newly imported keys may not display.* If you are encountering problems with the wallet, try stopping and restarting your node with the ``-reindex`` flag, as in the following command:
 ```bash
-$ ./src/zcashd -reindex
+$ ./src/dwcashd -reindex
 ```
 
 In order to send your TAZ from your t-addr to your z-addr, a process we sometimes call "shielding", we'll use the ``z_sendmany`` command.
@@ -198,7 +198,7 @@ In order to send your TAZ from your t-addr to your z-addr, a process we sometime
 First run this command to see your unspent testcoins:
 
 ```bash
-$ ./src/zcash-cli listunspent
+$ ./src/dwcash-cli listunspent
 ```
 
 You should see something like:
@@ -220,15 +220,15 @@ You should see something like:
 
 Notice that this particular "UTXO" has a value of 10 TAZ -- yours may be different.  You can see the transparent address which you received (or mined) TAZ at.  In this example, it is ``tmHvgB85KTpQ9xBkG85PuM7WoNFYgAA9s42`` which we created and saved in ``$TADDR``.
 
-Let's send this testcoin to your Zcash address.
+Let's send this testcoin to your DeepWebCash address.
 
 ```bash
-$ ./src/zcash-cli z_sendmany "$TADDR" "[{\"address\": \"$ZADDR\", \"memo\": \"48656c6c6f20ceb221\", \"amount\": 1.23}]"
+$ ./src/dwcash-cli z_sendmany "$TADDR" "[{\"address\": \"$ZADDR\", \"memo\": \"48656c6c6f20ceb221\", \"amount\": 1.23}]"
 ```
 
 In this case, I'm sending 1.23 TAZ from my UTXO, to my z-addr.  I'm also sending a memo, which currently has to be specified as a hex string -- in this case it represents the string "Hello β!" in UTF-8, but can be any kind of message or raw data you want to include as part of the transaction (see our protocol spec). There is also an extra fee of 0.0001 TAZ for the transaction.
 
-When creating a transaction involving private Zcash addresses, the operation involves complex calculations (called a **JoinSplit**) which might take a minute or two depending on your hardware. It is producing a zero-knowledge proof.
+When creating a transaction involving private DeepWebCash addresses, the operation involves complex calculations (called a **JoinSplit**) which might take a minute or two depending on your hardware. It is producing a zero-knowledge proof.
 
 When you submit the command, you'll see an operation id:
 ```
@@ -237,7 +237,7 @@ opid-ee858277-870b-4168-bcca-1efe2ceab248
 
 To check if the operation has finished, enter this:
 ```bash
-$ ./src/zcash-cli z_getoperationstatus
+$ ./src/dwcash-cli z_getoperationstatus
 ```
 ```json
 [
@@ -252,7 +252,7 @@ $ ./src/zcash-cli z_getoperationstatus
 When the operation has finished, you'll see something like this:
 
 ```bash
-$ ./src/zcash-cli z_getoperationstatus
+$ ./src/dwcash-cli z_getoperationstatus
 ```
 ```json
 [
@@ -274,9 +274,9 @@ Congratulations!  The `txid` is the identifier for the transaction you just crea
 
 Once the network has included the transaction in a block (at least one confirmation) you can check your balances and address to check that the value has been transferred.
 
-To see the transaction which your Zcash address just received:
+To see the transaction which your DeepWebCash address just received:
 ```bash
-$ ./src/zcash-cli z_listreceivedbyaddress "$ZADDR"
+$ ./src/dwcash-cli z_listreceivedbyaddress "$ZADDR"
 ```
 ```json
 [
@@ -288,23 +288,23 @@ $ ./src/zcash-cli z_listreceivedbyaddress "$ZADDR"
 ]
 ```
 
-To check the balance of the Zcash address:
+To check the balance of the DeepWebCash address:
 ```bash
-$ ./src/zcash-cli z_getbalance "$ZADDR"
+$ ./src/dwcash-cli z_getbalance "$ZADDR"
 1.23000000
 ```
 
 To check the balance of the transparent address, which started out with 100 TAZ.
 ```bash
-$ ./src/zcash-cli z_getbalance "$TADDR"
+$ ./src/dwcash-cli z_getbalance "$TADDR"
 98.76990000
 ```
 
 If you are a miner and all your mined testcoins reside at address ``$TADDR`` you would have a different balance result for the transparent address.  Currently, when sending TAZ involving coinbase transactions, you can only send to a single z-addr and any change is also sent to that address.  If the `z_sendmany` command  picked the UTXO shown above with 10 TAZ, it would consume the entire UTXO sending both the amount 1.23 and change of 8.77 to the z-addr.  So if the t-addr had started with a balance of 100 TAZ, it would be reduced by 10 TAZ and then a further 0.0001 TAZ for the transaction fee.
 ```bash
-$ ./src/zcash-cli z_getbalance "$ZADDR"
+$ ./src/dwcash-cli z_getbalance "$ZADDR"
 10.00000000
-$ ./src/zcash-cli z_getbalance "$TADDR"
+$ ./src/dwcash-cli z_getbalance "$TADDR"
 89.99990000
 ```
 
@@ -316,7 +316,7 @@ Once you've "shielded" your testcoins -- you have a `note` representing value st
 
 Let's say you want to spend these notes and it just so happens you owe your friend for pizza.
 
-Your friend's Zcash address is: `ztcDe8krwEt1ozWmGZhBDWrcUfmK3Ue5D5z1f6u2EZLLCjQq7mBRkaAPb45FUH4Tca91rF4R1vf983ukR71kHyXeED4quGV`. Let's save that address to a shell variable for readability:
+Your friend's DeepWebCash address is: `ztcDe8krwEt1ozWmGZhBDWrcUfmK3Ue5D5z1f6u2EZLLCjQq7mBRkaAPb45FUH4Tca91rF4R1vf983ukR71kHyXeED4quGV`. Let's save that address to a shell variable for readability:
 
 ```bash
 $ FRIEND='ztcDe8krwEt1ozWmGZhBDWrcUfmK3Ue5D5z1f6u2EZLLCjQq7mBRkaAPb45FUH4Tca91rF4R1vf983ukR71kHyXeED4quGV'
@@ -325,15 +325,15 @@ $ FRIEND='ztcDe8krwEt1ozWmGZhBDWrcUfmK3Ue5D5z1f6u2EZLLCjQq7mBRkaAPb45FUH4Tca91rF
 Let's send 1 TAZ to your friend:
 
 ```bash
-$ ./src/zcash-cli z_sendmany "$ZADDR" "[{\"amount\": 1, \"address\": \"$FRIEND\"}]"
+$ ./src/dwcash-cli z_sendmany "$ZADDR" "[{\"amount\": 1, \"address\": \"$FRIEND\"}]"
 opid-4eafcaf3-b028-40e0-9c29-137da5612f63
 ```
 
-Tip: To enable logging of the z_sendmany command so you can better understand what it's doing, launch zcash with this command `./src/zcashd -debug="asyncrpc"` and check `~/.zcash/testnet3/debug.log` for output beginning with the operation id
+Tip: To enable logging of the z_sendmany command so you can better understand what it's doing, launch dwcash with this command `./src/dwcashd -debug="asyncrpc"` and check `~/.dwcash/testnet3/debug.log` for output beginning with the operation id
 
 After waiting about a minute, you can check to see if the operation has finished and produced a result:
 ```bash
-$ ./src/zcash-cli z_getoperationresult
+$ ./src/dwcash-cli z_getoperationresult
 ```
 ```json
 [
@@ -351,7 +351,7 @@ $ ./src/zcash-cli z_getoperationresult
 
 Congratulations, you've sent your friend 1 TAZ.  If your friend checks their balance, they should see the testcoins:
 ```bash
-$ ./src/zcash-cli z_getbalance $FRIEND
+$ ./src/dwcash-cli z_getbalance $FRIEND
 1.00000000
 ```
 
@@ -376,7 +376,7 @@ $ COFFEE='tmJSs4APR2S2SufAQJFTowLTocPaMDA3eu4'
 
 You would run this command:
 ```bash
-$ ./src/zcash-cli z_sendmany "$ZADDR" "[{\"amount\": 1, \"address\": \"$FRIEND1\"}, {\"amount\": 0.5, \"memo\": \"48656c6c6f20ceb221\", \"address\": \"$FRIEND2\"}, {\"amount\": 0.02, \"address\": \"$COFFEE\"}]"
+$ ./src/dwcash-cli z_sendmany "$ZADDR" "[{\"amount\": 1, \"address\": \"$FRIEND1\"}, {\"amount\": 0.5, \"memo\": \"48656c6c6f20ceb221\", \"address\": \"$FRIEND2\"}, {\"amount\": 0.02, \"address\": \"$COFFEE\"}]"
 ```
 
 
@@ -386,10 +386,10 @@ Each release contains a `./doc/security-warnings.md` document describing
 security issues known to affect that release. You can find the most
 recent version of this document here:
 
-https://github.com/zcash/zcash/blob/master/doc/security-warnings.md
+https://github.com/deepwebcash/deepwebcash/blob/master/doc/security-warnings.md
 
 Please also see our security page for recent notifications and other
 resources:
 
-https://z.cash/support/security.html
+https://dw.cash/support/security.html
 

@@ -2,9 +2,9 @@
  Roadmap
 =========
 
-The One True Roadmap is the `github zcash milestone list`_.
+The One True Roadmap is the `github dwcash milestone list`_.
 
-.. _`github zcash milestone list`: https://github.com/zcash/zcash/milestones
+.. _`github dwcash milestone list`: https://github.com/deepwebcash/deepwebcash/milestones
 
 Goals
 =====

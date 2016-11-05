@@ -1,5 +1,5 @@
 
-Concepts in Zcash
+Concepts in DeepWebCash
 =================
 
 1.  You have one or more payment addresses. If you don't give a payment address to someone, they can't pay you.
@@ -22,7 +22,7 @@ Concepts in Zcash
 
 7.  Spending keys and viewing keys are short and unchanging strings. You can backup and restore them, and you get all of what you would expect by restoring a back-up — all of the things that you had access to before, you have access to again after you restore from backup, provided your node is up-to-date with the blockchain.
 
-    For example, if you backup a spending key, and then receive and send Zcash with it, and then drop your device in a mud puddle, get a new device, let your new device sync with the blockchain, and then put your spending key back in (i.e. restore it, e.g. type it in from a slip or paper, scan it from a QR code, load it from a USB drive or whatever) then you do not lose any funds! All of the Zcash that you ever received to that payment address and have not already spent using that spending key is now available to you to spend with that spending key.
+    For example, if you backup a spending key, and then receive and send DeepWebCash with it, and then drop your device in a mud puddle, get a new device, let your new device sync with the blockchain, and then put your spending key back in (i.e. restore it, e.g. type it in from a slip or paper, scan it from a QR code, load it from a USB drive or whatever) then you do not lose any funds! All of the DeepWebCash that you ever received to that payment address and have not already spent using that spending key is now available to you to spend with that spending key.
 
     This is important to avoid the "Stone Man Loss": <https://bitcointalk.org/index.php?topic=576337#post_toc_17>
 
@@ -30,7 +30,7 @@ Concepts in Zcash
 
     If you restore a spending key from backup, you also automatically get its viewing key.
 
-Concepts that are excluded from Zcash-Protocol-v2.0
+Concepts that are excluded from DeepWebCash-Protocol-v2.0
 ---------------------------------------------------
 
 8.  A viewing key can optionally (determined by the address type) also give access to:
@@ -39,7 +39,7 @@ Concepts that are excluded from Zcash-Protocol-v2.0
 
     Concept 4. above also applies to this information.
 
-9.  You can revoke a payment address so that people cannot afterward send Zcash to it, you can still send Zcash from it. (Implementation difficulty of this is uncertain but it might be feasible. It might be possible to add this in a later-than-zcp2 design spec.) *Revocation* <https://github.com/Electric-Coin-Company/zcash/issues/716>
+9.  You can revoke a payment address so that people cannot afterward send DeepWebCash to it, you can still send DeepWebCash from it. (Implementation difficulty of this is uncertain but it might be feasible. It might be possible to add this in a later-than-zcp2 design spec.) *Revocation* <https://github.com/Electric-Coin-Company/dwcash/issues/716>
 
 * FEATURES DAIRA WANTS
 

@@ -8,7 +8,7 @@
 * Current/Next `Milestones`_ Planning
 * Anything atypical agenda topics?
 
-.. _`Milestones`: https://github.com/zcash/zcash/milestones
+.. _`Milestones`: https://github.com/deepwebcash/deepwebcash/milestones
 
-.. _`engineering meeting agenda label`: https://github.com/zcash/zcash/labels/engineering%20meeting%20agenda
+.. _`engineering meeting agenda label`: https://github.com/deepwebcash/deepwebcash/labels/engineering%20meeting%20agenda
 

@@ -1,10 +1,10 @@
-This page provides information for security auditors who want to get started looking for bugs in Zcash but are faced with the task of figuring out which designs and code are most critical to review.
+This page provides information for security auditors who want to get started looking for bugs in DeepWebCash but are faced with the task of figuring out which designs and code are most critical to review.
 
 ## General Description
 
-The protocol began with [Zerocoin](http://zerocoin.org/) which evolved into [Zerocash](http://zerocash-project.org/). Zerocash is specified in an [56-page extended paper](http://zerocash-project.org/media/pdf/zerocash-extended-20140518.pdf). The Zcash protocol, which differs from Zerocash in important ways, is specified in the [Zcash Protocol Specification](https://github.com/zcash/zips/blob/master/protocol/protocol.pdf).
+The protocol began with [Zerocoin](http://zerocoin.org/) which evolved into [Zerocash](http://zerocash-project.org/). Zerocash is specified in an [56-page extended paper](http://zerocash-project.org/media/pdf/zerocash-extended-20140518.pdf). The DeepWebCash protocol, which differs from Zerocash in important ways, is specified in the [DeepWebCash Protocol Specification](https://github.com/dwcash/zips/blob/master/protocol/protocol.pdf).
 
-Zcash is a fork of [Bitcoin Core](https://github.com/bitcoin/bitcoin) which descends from Satoshi's original implementation of Bitcoin, and is the most popular full node client. We are forked off of a release tag, `v0.11.2`. Our development happens on the `zc.v0.11.2.latest` branch.
+DeepWebCash is a fork of [Bitcoin Core](https://github.com/bitcoin/bitcoin) which descends from Satoshi's original implementation of Bitcoin, and is the most popular full node client. We are forked off of a release tag, `v0.11.2`. Our development happens on the `zc.v0.11.2.latest` branch.
 
 The code is C++ (compiled with C++11 support), networking, multi-threaded. Various BOOST library features are used throughout the code.
 
@@ -14,7 +14,7 @@ Our core cryptographic dependency containing the zero-knowledge proving system i
 
 If you like to take inspiration from previously-discovered security issues, or look at our ever-growing list of "there might be a problem here" tickets, look at our SECURITY label:
 
-https://github.com/zcash/zcash/labels/SECURITY
+https://github.com/deepwebcash/deepwebcash/labels/SECURITY
 
 Also see libsnark's issue tracker:
 
@@ -24,7 +24,7 @@ https://github.com/scipr-lab/libsnark/issues
 
 Here's a (currently incomplete) list of the changes we've made to upstream Bitcoin's consensus rules:
 
-- Implemented the Zcash protocol:
+- Implemented the DeepWebCash protocol:
     - CTransactions can now contain zero or more JoinSplit operations (zero-knowledge transactions).
     - Global balance properties are now enforced by checking zero-knowledge proofs when necessary.
     - The meaning of what a "valid transaction" is has changed, e.g. it's now possible to have 0-input transactions if they contain a JoinSplit.
@@ -62,12 +62,12 @@ All of our dependencies are specified by files in `depends/packages`. See those 
 Some dependencies of special note to security auditors are:
 
 - libsnark, which implements the zkSNARK zero-knowledge proving system.
-- libsodium, which we use for BLAKE2, a random number generator, and elliptic-curve encryption for some parts of the Zcash protocol.
+- libsodium, which we use for BLAKE2, a random number generator, and elliptic-curve encryption for some parts of the DeepWebCash protocol.
 - openssl
 
 ### libsnark
 
-Zcash only touches part of libsnark, as libsnark includes multiple implementations of the same things, and extra circuit gadgets that we don't use.
+DeepWebCash only touches part of libsnark, as libsnark includes multiple implementations of the same things, and extra circuit gadgets that we don't use.
 
 **(Note that libsnark itself has dependencies).**
 
